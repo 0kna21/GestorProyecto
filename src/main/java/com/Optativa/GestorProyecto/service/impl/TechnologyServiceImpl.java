@@ -3,11 +3,12 @@ package com.Optativa.GestorProyecto.service.impl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.Optativa.GestorProyecto.controller.converter.TechnologyConverter;
 import com.Optativa.GestorProyecto.controller.dto.TechnologyDto;
 import com.Optativa.GestorProyecto.exception.ConflictException;
 import com.Optativa.GestorProyecto.exception.NotFoundException;
-import com.Optativa.GestorProyecto.model.Technology;
-import com.Optativa.GestorProyecto.repository.TechnologyRepository;
+import com.Optativa.GestorProyecto.persistance.model.Technology;
+import com.Optativa.GestorProyecto.persistance.repository.TechnologyRepository;
 import com.Optativa.GestorProyecto.service.TechnologyService;
 
 import lombok.RequiredArgsConstructor;
@@ -16,13 +17,13 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class TechnologyServiceImpl implements TechnologyService {
     private final TechnologyRepository technologyRepository;
+    private final TechnologyConverter technologyConverter;
 
     @Override
     @Transactional
     public TechnologyDto createTechnology(TechnologyDto dto) {
-        Technology technology = new Technology();
-        technology.setTechName(dto.getTechName());
-        return toDto(technologyRepository.save(technology));
+        Technology technology = technologyConverter.convertToEntity(dto);
+        return technologyConverter.convertToDto(technologyRepository.save(technology));
     }
 
     @Override
@@ -36,10 +37,4 @@ public class TechnologyServiceImpl implements TechnologyService {
         technologyRepository.delete(technology);
     }
 
-    private TechnologyDto toDto(Technology technology) {
-        TechnologyDto dto = new TechnologyDto();
-        dto.setTechId(technology.getTechId());
-        dto.setTechName(technology.getTechName());
-        return dto;
-    }
 }

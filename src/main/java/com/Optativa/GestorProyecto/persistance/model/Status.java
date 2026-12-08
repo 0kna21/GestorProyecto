@@ -1,4 +1,4 @@
-package com.Optativa.GestorProyecto.model;
+package com.Optativa.GestorProyecto.persistance.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -9,7 +9,7 @@ import com.Optativa.GestorProyecto.controller.dto.DeveloperDto;
 import com.Optativa.GestorProyecto.controller.dto.ProjectDto;
 import com.Optativa.GestorProyecto.controller.dto.StatusDto;
 import com.Optativa.GestorProyecto.controller.dto.TechnologyDto;
-import com.Optativa.GestorProyecto.model.Project;
+import com.Optativa.GestorProyecto.persistance.model.Project;
 
 @Component
 public class ProjectConverter {
