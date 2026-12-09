@@ -29,7 +29,7 @@ public class Project {
     @Column(name = "project_id")
     private Integer projectId;
 
-    @Column(name = "project_name", nullable = false)
+    @Column(name = "project_name")
     private String projectName;
 
     private String description;

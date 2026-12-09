@@ -24,10 +24,10 @@ public class Developer {
     @Column(name = "dev_id")
     private Integer devId;
 
-    @Column(name = "dev_name", nullable = false)
+    @Column(name = "dev_name")
     private String devName;
 
-    @Column(name = "dev_surname", nullable = false)
+    @Column(name = "dev_surname")
     private String devSurname;
 
     private String email;

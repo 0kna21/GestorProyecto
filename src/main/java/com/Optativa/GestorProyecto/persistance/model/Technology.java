@@ -26,7 +26,7 @@ public class Technology {
     @Column(name = "tech_id")
     private Integer techId;
 
-    @Column(name = "tech_name", nullable = false)
+    @Column(name = "tech_name")
     private String techName;
 
     @ManyToMany(mappedBy = "technologies")

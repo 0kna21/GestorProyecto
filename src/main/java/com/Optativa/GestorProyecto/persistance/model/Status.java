@@ -24,7 +24,7 @@ public class Status {
     @Column(name = "status_id")
     private Integer statusId;
 
-    @Column(name = "status_name", nullable = false)
+    @Column(name = "status_name")
     private String statusName;
 
     @OneToMany(mappedBy = "status")
