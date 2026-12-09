@@ -14,23 +14,20 @@ import com.Optativa.GestorProyecto.service.DeveloperService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
+import lombok.AllArgsConstructor;
 
 @RestController
 @RequestMapping("/api/v1/developers")
-@RequiredArgsConstructor
-@Tag(name = "Programadores")
+@AllArgsConstructor
 public class DeveloperController {
-    private final DeveloperService developerService;
+    DeveloperService developerService;
 
     @PostMapping
-    @Operation(summary = "Crear un programador")
     public ResponseEntity<DeveloperDto> createDeveloper(@RequestBody DeveloperDto developerDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(developerService.createDeveloper(developerDto));
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Eliminar un programador que no esté asignado")
     public ResponseEntity<Void> deleteDeveloper(@PathVariable Integer id) {
         developerService.deleteDeveloper(id);
         return ResponseEntity.noContent().build();
